@@ -1,11 +1,3 @@
-"""
-CST435 Assignment 2 - Multi-Container MPI Diagnostics & Verification Test
-Verifies:
-  1. Multi-container rank placement, container IP, CPU/memory limits, and shared volume access
-  2. Inter-container MPI point-to-point latency (ping-pong RTT via MPI.Wtime)
-  3. Master-worker scatter -> local word count -> gather correctness
-"""
-
 from collections import Counter
 import os
 from pathlib import Path
