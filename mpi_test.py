@@ -1,9 +1,3 @@
-"""
-CST435 Assignment 2 - Multi-Container MPI Connectivity & Collective Test
-Verifies that OpenMPI + mpi4py can launch ranks across Docker containers
-and perform scatter/gather word-count aggregation correctly.
-"""
-
 from collections import Counter
 import socket
 from mpi4py import MPI

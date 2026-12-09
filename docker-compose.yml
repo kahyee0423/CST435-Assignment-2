@@ -18,10 +18,8 @@ services:
       - mpi-worker3
 
   mpi-worker1:
-    build:
-      context: .
-      dockerfile: Dockerfile
     image: cst435-mpi-node:latest
+    pull_policy: never
     container_name: mpi-worker1
     hostname: mpi-worker1
     working_dir: /workspace
@@ -32,10 +30,8 @@ services:
     shm_size: "512m"
 
   mpi-worker2:
-    build:
-      context: .
-      dockerfile: Dockerfile
     image: cst435-mpi-node:latest
+    pull_policy: never
     container_name: mpi-worker2
     hostname: mpi-worker2
     working_dir: /workspace
@@ -46,10 +42,8 @@ services:
     shm_size: "512m"
 
   mpi-worker3:
-    build:
-      context: .
-      dockerfile: Dockerfile
     image: cst435-mpi-node:latest
+    pull_policy: never
     container_name: mpi-worker3
     hostname: mpi-worker3
     working_dir: /workspace

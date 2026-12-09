@@ -40,6 +40,11 @@ ENV OMPI_ALLOW_RUN_AS_ROOT=1
 ENV OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
 ENV OMPI_MCA_btl_vader_single_copy_mechanism=none
 ENV OMPI_MCA_btl_tcp_if_include=eth0
+ENV OMPI_MCA_oob_tcp_if_include=eth0
+
+# Persist Python/NLTK paths and OpenMPI MCA settings for non-interactive SSH worker sessions
+RUN printf "PATH=/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nNLTK_DATA=/usr/local/share/nltk_data\n" >> /etc/environment \
+    && printf "btl_vader_single_copy_mechanism = none\nbtl_tcp_if_include = eth0\noob_tcp_if_include = eth0\n" >> /etc/openmpi/openmpi-mca-params.conf
 
 EXPOSE 22
 
