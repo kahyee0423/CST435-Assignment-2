@@ -1,57 +1,56 @@
+x-mpi-common: &mpi-common
+  image: cst435-mpi-node:latest
+  working_dir: /workspace
+  volumes:
+    - .:/workspace
+  networks:
+    - mpi-net
+  shm_size: "512m"
+  cpus: "1.0"
+  mem_limit: "2g"
+  environment:
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+  healthcheck:
+    test: ["CMD-SHELL", "pgrep -x sshd >/dev/null && python3 -c \"import socket; s=socket.create_connection(('127.0.0.1', 22), 2); s.close()\""]
+    interval: 5s
+    timeout: 3s
+    retries: 5
+    start_period: 3s
+
 services:
   mpi-master:
+    <<: *mpi-common
     build:
       context: .
       dockerfile: Dockerfile
-    image: cst435-mpi-node:latest
     container_name: mpi-master
     hostname: mpi-master
-    working_dir: /workspace
-    volumes:
-      - .:/workspace
-    networks:
-      - mpi-net
-    shm_size: "512m"
     depends_on:
-      - mpi-worker1
-      - mpi-worker2
-      - mpi-worker3
+      mpi-worker1:
+        condition: service_healthy
+      mpi-worker2:
+        condition: service_healthy
+      mpi-worker3:
+        condition: service_healthy
 
   mpi-worker1:
-    image: cst435-mpi-node:latest
+    <<: *mpi-common
     pull_policy: never
     container_name: mpi-worker1
     hostname: mpi-worker1
-    working_dir: /workspace
-    volumes:
-      - .:/workspace
-    networks:
-      - mpi-net
-    shm_size: "512m"
 
   mpi-worker2:
-    image: cst435-mpi-node:latest
+    <<: *mpi-common
     pull_policy: never
     container_name: mpi-worker2
     hostname: mpi-worker2
-    working_dir: /workspace
-    volumes:
-      - .:/workspace
-    networks:
-      - mpi-net
-    shm_size: "512m"
 
   mpi-worker3:
-    image: cst435-mpi-node:latest
+    <<: *mpi-common
     pull_policy: never
     container_name: mpi-worker3
     hostname: mpi-worker3
-    working_dir: /workspace
-    volumes:
-      - .:/workspace
-    networks:
-      - mpi-net
-    shm_size: "512m"
 
 networks:
   mpi-net:
