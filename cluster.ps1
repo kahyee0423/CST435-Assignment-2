@@ -1,14 +1,3 @@
-<#
-.SYNOPSIS
-    CST435 Assignment 2 - Docker MPI Cluster Helper Script (Person 2)
-.EXAMPLE
-    .\cluster.ps1 up
-    .\cluster.ps1 status
-    .\cluster.ps1 ssh
-    .\cluster.ps1 test
-    .\cluster.ps1 test -Nodes 2
-    .\cluster.ps1 down
-#>
 param(
     [Parameter(Mandatory = $true, Position = 0)]
     [ValidateSet("up", "status", "ssh", "test", "scale-test", "down")]
