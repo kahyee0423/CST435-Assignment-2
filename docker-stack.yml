@@ -1,0 +1,84 @@
+version: "3.8"
+
+x-swarm-common: &swarm-common
+  image: ${MPI_IMAGE:-cst435-mpi-node:latest}
+  working_dir: /workspace
+  volumes:
+    - ${WORKSPACE_DIR:-/srv/cst435}:/workspace
+  networks:
+    - mpi-overlay
+  environment:
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    OMPI_MCA_btl_tcp_if_include: "10.10.0.0/24"
+    OMPI_MCA_oob_tcp_if_include: "10.10.0.0/24"
+  deploy:
+    replicas: 1
+    endpoint_mode: dnsrr
+    resources:
+      limits:
+        cpus: "1.0"
+        memory: 2G
+    restart_policy:
+      condition: on-failure
+
+services:
+  mpi-master:
+    <<: *swarm-common
+    hostname: mpi-master
+    deploy:
+      replicas: 1
+      endpoint_mode: dnsrr
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+
+  mpi-worker1:
+    <<: *swarm-common
+    hostname: mpi-worker1
+    deploy:
+      replicas: 1
+      endpoint_mode: dnsrr
+      placement:
+        constraints:
+          - node.labels.worker == 1
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+
+  mpi-worker2:
+    <<: *swarm-common
+    hostname: mpi-worker2
+    deploy:
+      replicas: 1
+      endpoint_mode: dnsrr
+      placement:
+        constraints:
+          - node.labels.worker == 2
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+
+  mpi-worker3:
+    <<: *swarm-common
+    hostname: mpi-worker3
+    deploy:
+      replicas: 1
+      endpoint_mode: dnsrr
+      placement:
+        constraints:
+          - node.labels.worker == 3
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+
+networks:
+  mpi-overlay:
+    external: true
