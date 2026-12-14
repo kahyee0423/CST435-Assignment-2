@@ -5,3 +5,6 @@ __pycache__
 processed_datasets/
 *.csv
 docs/
+*.pem
+*.tar
+
