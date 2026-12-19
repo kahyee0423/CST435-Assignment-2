@@ -2,4 +2,4 @@ docs/
 vm-master_key.pem
 *.pem
 *.tar
-# processed_datasets/
+processed_datasets/
