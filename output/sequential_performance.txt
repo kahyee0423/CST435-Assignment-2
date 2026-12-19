@@ -1,0 +1,25 @@
+Dataset analysed:           small_dataset
+Total reviews processed:    100,000
+Total word count:           7,254,101
+Unique word count:          153,056
+Average words per review:   72.54
+Word-counting time:         1.7038 seconds
+Processing throughput:      58,694.02 reviews/second
+
+
+Dataset analysed:           medium_dataset
+Total reviews processed:    500,000
+Total word count:           36,260,068
+Unique word count:          374,400
+Average words per review:   72.52
+Word-counting time:         7.1314 seconds
+Processing throughput:      70,112.05 reviews/second
+
+
+Dataset analysed:           large_dataset
+Total reviews processed:    1,000,000
+Total word count:           72,511,172
+Unique word count:          559,763
+Average words per review:   72.51
+Word-counting time:         17.6224 seconds
+Processing throughput:      56,745.85 reviews/second

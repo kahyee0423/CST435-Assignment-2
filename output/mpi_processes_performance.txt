@@ -1,0 +1,283 @@
+======================================
+Dataset: small, MPI Processes: 1
+======================================
+--------------------------------------------------------------------------
+WARNING: An invalid value was given for oob_tcp_if_include.  This
+value will be ignored.
+
+  Local host: mpi-master
+  Value:      10.10.0.0/24
+  Message:    Did not find interface matching this subnet
+--------------------------------------------------------------------------
+Dataset analysed:           small_dataset.csv
+MPI ranks:                  1
+Total reviews processed:    100,000
+Total word count:           7,254,101
+Unique word count:          153,056
+Average words per review:   72.54
+Word-counting time:         1.4268 seconds
+Output saved to:            /workspace/output/small_np1.csv
+
+Top 10 most frequent words:
+  book                 189,036
+  read                 68,724
+  one                  59,874
+  quot                 43,596
+  like                 37,404
+  story                35,862
+  would                33,098
+  good                 29,659
+  books                29,145
+  time                 28,641
+======================================
+Dataset: small, MPI Processes: 2
+======================================
+--------------------------------------------------------------------------
+WARNING: An invalid value was given for oob_tcp_if_include.  This
+value will be ignored.
+
+  Local host: mpi-master
+  Value:      10.10.0.0/24
+  Message:    Did not find interface matching this subnet
+--------------------------------------------------------------------------
+Dataset analysed:           small_dataset.csv
+MPI ranks:                  2
+Total reviews processed:    100,000
+Total word count:           7,254,101
+Unique word count:          153,056
+Average words per review:   72.54
+Word-counting time:         1.1704 seconds
+Output saved to:            /workspace/output/small_np2.csv
+
+Top 10 most frequent words:
+  book                 189,036
+  read                 68,724
+  one                  59,874
+  quot                 43,596
+  like                 37,404
+  story                35,862
+  would                33,098
+  good                 29,659
+  books                29,145
+  time                 28,641
+======================================
+Dataset: small, MPI Processes: 4
+======================================
+--------------------------------------------------------------------------
+WARNING: An invalid value was given for oob_tcp_if_include.  This
+value will be ignored.
+
+  Local host: mpi-master
+  Value:      10.10.0.0/24
+  Message:    Did not find interface matching this subnet
+--------------------------------------------------------------------------
+Dataset analysed:           small_dataset.csv
+MPI ranks:                  4
+Total reviews processed:    100,000
+Total word count:           7,254,101
+Unique word count:          153,056
+Average words per review:   72.54
+Word-counting time:         0.6412 seconds
+Output saved to:            /workspace/output/small_np4.csv
+
+Top 10 most frequent words:
+  book                 189,036
+  read                 68,724
+  one                  59,874
+  quot                 43,596
+  like                 37,404
+  story                35,862
+  would                33,098
+  good                 29,659
+  books                29,145
+  time                 28,641
+======================================
+Dataset: medium, MPI Processes: 1
+======================================
+--------------------------------------------------------------------------
+WARNING: An invalid value was given for oob_tcp_if_include.  This
+value will be ignored.
+
+  Local host: mpi-master
+  Value:      10.10.0.0/24
+  Message:    Did not find interface matching this subnet
+--------------------------------------------------------------------------
+Dataset analysed:           medium_dataset.csv
+MPI ranks:                  1
+Total reviews processed:    500,000
+Total word count:           36,260,068
+Unique word count:          374,400
+Average words per review:   72.52
+Word-counting time:         7.1675 seconds
+Output saved to:            /workspace/output/medium_np1.csv
+
+Top 10 most frequent words:
+  book                 945,467
+  read                 344,052
+  one                  299,013
+  quot                 218,371
+  like                 186,994
+  story                179,244
+  would                166,053
+  good                 149,380
+  books                145,732
+  time                 143,878
+======================================
+Dataset: medium, MPI Processes: 2
+======================================
+--------------------------------------------------------------------------
+WARNING: An invalid value was given for oob_tcp_if_include.  This
+value will be ignored.
+
+  Local host: mpi-master
+  Value:      10.10.0.0/24
+  Message:    Did not find interface matching this subnet
+--------------------------------------------------------------------------
+1 more process has sent help message help-oob-tcp.txt / invalid if_inexclude
+Dataset analysed:           medium_dataset.csv
+MPI ranks:                  2
+Total reviews processed:    500,000
+Total word count:           36,260,068
+Unique word count:          374,400
+Average words per review:   72.52
+Word-counting time:         5.7113 seconds
+Output saved to:            /workspace/output/medium_np2.csv
+
+Top 10 most frequent words:
+  book                 945,467
+  read                 344,052
+  one                  299,013
+  quot                 218,371
+  like                 186,994
+  story                179,244
+  would                166,053
+  good                 149,380
+  books                145,732
+  time                 143,878
+======================================
+Dataset: medium, MPI Processes: 4
+======================================
+--------------------------------------------------------------------------
+WARNING: An invalid value was given for oob_tcp_if_include.  This
+value will be ignored.
+
+  Local host: mpi-master
+  Value:      10.10.0.0/24
+  Message:    Did not find interface matching this subnet
+--------------------------------------------------------------------------
+Dataset analysed:           medium_dataset.csv
+MPI ranks:                  4
+Total reviews processed:    500,000
+Total word count:           36,260,068
+Unique word count:          374,400
+Average words per review:   72.52
+Word-counting time:         2.9964 seconds
+Output saved to:            /workspace/output/medium_np4.csv
+
+Top 10 most frequent words:
+  book                 945,467
+  read                 344,052
+  one                  299,013
+  quot                 218,371
+  like                 186,994
+  story                179,244
+  would                166,053
+  good                 149,380
+  books                145,732
+  time                 143,878
+======================================
+Dataset: large, MPI Processes: 1
+======================================
+--------------------------------------------------------------------------
+WARNING: An invalid value was given for oob_tcp_if_include.  This
+value will be ignored.
+
+  Local host: mpi-master
+  Value:      10.10.0.0/24
+  Message:    Did not find interface matching this subnet
+--------------------------------------------------------------------------
+Dataset analysed:           large_dataset.csv
+MPI ranks:                  1
+Total reviews processed:    1,000,000
+Total word count:           72,511,172
+Unique word count:          559,763
+Average words per review:   72.51
+Word-counting time:         14.4587 seconds
+Output saved to:            /workspace/output/large_np1.csv
+
+Top 10 most frequent words:
+  book                 1,888,569
+  read                 688,004
+  one                  598,330
+  quot                 435,673
+  like                 373,317
+  story                357,282
+  would                331,478
+  good                 298,304
+  books                291,423
+  time                 287,803
+======================================
+Dataset: large, MPI Processes: 2
+======================================
+--------------------------------------------------------------------------
+WARNING: An invalid value was given for oob_tcp_if_include.  This
+value will be ignored.
+
+  Local host: mpi-master
+  Value:      10.10.0.0/24
+  Message:    Did not find interface matching this subnet
+--------------------------------------------------------------------------
+1 more process has sent help message help-oob-tcp.txt / invalid if_inexclude
+1 more process has sent help message help-oob-tcp.txt / invalid if_inexclude
+Dataset analysed:           large_dataset.csv
+MPI ranks:                  2
+Total reviews processed:    1,000,000
+Total word count:           72,511,172
+Unique word count:          559,763
+Average words per review:   72.51
+Word-counting time:         11.7467 seconds
+Output saved to:            /workspace/output/large_np2.csv
+
+Top 10 most frequent words:
+  book                 1,888,569
+  read                 688,004
+  one                  598,330
+  quot                 435,673
+  like                 373,317
+  story                357,282
+  would                331,478
+  good                 298,304
+  books                291,423
+  time                 287,803
+======================================
+Dataset: large, MPI Processes: 4
+======================================
+--------------------------------------------------------------------------
+WARNING: An invalid value was given for oob_tcp_if_include.  This
+value will be ignored.
+
+  Local host: mpi-master
+  Value:      10.10.0.0/24
+  Message:    Did not find interface matching this subnet
+--------------------------------------------------------------------------
+3 more processes have sent help message help-oob-tcp.txt / invalid if_inexclude
+Dataset analysed:           large_dataset.csv
+MPI ranks:                  4
+Total reviews processed:    1,000,000
+Total word count:           72,511,172
+Unique word count:          559,763
+Average words per review:   72.51
+Word-counting time:         6.0745 seconds
+Output saved to:            /workspace/output/large_np4.csv
+
+Top 10 most frequent words:
+  book                 1,888,569
+  read                 688,004
+  one                  598,330
+  quot                 435,673
+  like                 373,317
+  story                357,282
+  would                331,478
+  good                 298,304
+  books                291,423
+  time                 287,803
