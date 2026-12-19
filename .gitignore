@@ -3,3 +3,6 @@ vm-master_key.pem
 *.pem
 *.tar
 processed_datasets/
+__pycache__/
+*.pyc
+.venv/
