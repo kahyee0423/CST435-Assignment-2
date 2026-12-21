@@ -172,6 +172,8 @@ scp -i .\vm-master_key.pem azureuser@85.211.176.10:/srv/cst435/output/*.csv .\ou
 
 ### 1. Across ranks for all datasets (np1 vs np2 vs np4)
 
+![alt text](image.png)
+
 ```
 foreach ($ds in 'small','medium','large') {
   $h1 = (Get-FileHash ".\output\${ds}_np1.csv").Hash
