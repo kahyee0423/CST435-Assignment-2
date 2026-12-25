@@ -209,3 +209,31 @@ small : TOP10 MATCH
 medium : TOP10 MATCH
 large : TOP10 MATCH
 ```
+## Benchmarking script execution command
+## Step 1: Transfer the benchmarking script to Azure VM 
+scp -i .\vm-master_key.pem .\benchmark.sh azureuser@85.211.176.10:/srv/cst435/ 
+
+## Step 2: Connect to Azure VM 
+ssh -i .\vm-master_key.pem azureuser@85.211.176.10 
+
+## Step 3: Prepare the benchmarking script 
+cd /srv/cst435 
+sed -i 's/\r$//' benchmark.sh 
+chmod +x benchmark.sh 
+
+## Step 4: Verify cluster status 
+./swarm_setup.sh status 
+./swarm_setup.sh test 4 
+
+## Step 5: Run performance benchmarking 
+./benchmark.sh
+
+## Step 6: Download output txt and csv files to project directory
+exit
+
+## csv files
+New-Item -ItemType Directory -Force -Path .\output
+scp -i .\vm-master_key.pem azureuser@85.211.176.10:/srv/cst435/output/benchmark_* .\output\
+
+## txt file
+scp -i .\vm-master_key.pem azureuser@85.211.176.10:/srv/cst435/benchmark_performance.txt .\output\
