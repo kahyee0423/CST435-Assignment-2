@@ -215,6 +215,7 @@ chmod +x benchmark.sh
 ### Step 6: Download output txt and csv files to project directory
 ```
 New-Item -ItemType Directory -Force -Path .\output
+
 scp -i .\vm-master_key.pem azureuser@85.211.176.10:/srv/cst435/output/benchmark_* .\output\
 
 scp -i .\vm-master_key.pem azureuser@85.211.176.10:/srv/cst435/benchmark_performance.txt .\output\
