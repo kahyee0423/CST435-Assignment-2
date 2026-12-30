@@ -17,32 +17,6 @@ This project investigates:
 
 - Performance Benchmarking: Evaluate and compare single-container (baseline) vs. multi-container (parallel MPI) execution across small, medium, and large datasets using runtime, speedup, and parallel efficiency metrics.
 
-## Project task distribution
-
-### Person 1 — Dataset & Baseline Implementation
-
-- Source a dataset of Amazon book reviews containing at least 1,000,000+ records.
-- Preprocess and split the dataset into three input sizes: small, medium, and large.
-- Implement the sequential (non-MPI) Python baseline script for word frequency analysis.
-
-### Person 2 — Docker Infrastructure & MPI Networking
-
-- Build the Dockerfile
-- Create docker-compose.yml to launch and network multiple containers (1 master with 3 worker container) with a shared volume for datasets and outputs.
-- Configure and verify passwordless SSH / hostfile setup so mpirun can execute tasks across containers seamlessly.
-
-### Person 3 — Parallel MPI Script & Verification
-
-- Implement the parallel word frequency script using Python mpi4py (data parallelism across arbitrary MPI ranks/containers).
-- Ensure the script accepts configurable input/output paths via CLI arguments and reports accurate execution time (MPI.Wtime()).
-- Verify that the MPI output matches the baseline output 100% across test runs.
-- Optimize the MPI code (e.g., efficient tokenization, local collections.Counter aggregation before communication, reduced MPI overhead / chunked I/O).
-
-### Person 4 — Benchmarking & Performance Analysis
-
-- Write a benchmarking/automation script to run performance tests across single-container and multi-container setups for all dataset sizes (small, medium, large).
-- Collect and record execution runtimes, then calculate speedup and efficiency
-
 ## Sequential execution result
 
 ### small_dataset.csv
@@ -210,26 +184,38 @@ medium : TOP10 MATCH
 large : TOP10 MATCH
 ```
 ## Benchmarking script execution command
-## Step 1: Transfer the benchmarking script to Azure VM 
+### Step 1: Transfer the benchmarking script to Azure VM 
+```
 scp -i .\vm-master_key.pem .\benchmark.sh azureuser@85.211.176.10:/srv/cst435/ 
+```
 
-## Step 2: Connect to Azure VM 
+### Step 2: Connect to Azure VM 
+```
 ssh -i .\vm-master_key.pem azureuser@85.211.176.10 
+```
 
-## Step 3: Prepare the benchmarking script 
+### Step 3: Prepare the benchmarking script 
+```
 cd /srv/cst435 
 sed -i 's/\r$//' benchmark.sh 
 chmod +x benchmark.sh 
+```
 
-## Step 4: Verify cluster status 
+### Step 4: Verify cluster status 
+```
 ./swarm_setup.sh status 
 ./swarm_setup.sh test 4 
+```
 
-## Step 5: Run performance benchmarking 
+### Step 5: Run performance benchmarking 
+```
 ./benchmark.sh
+```
 
-## Step 6: Download output txt and csv files to project directory
+### Step 6: Download output txt and csv files to project directory
+```
 exit
+```
 
 ## csv files
 New-Item -ItemType Directory -Force -Path .\output
