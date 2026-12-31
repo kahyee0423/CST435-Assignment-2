@@ -130,14 +130,14 @@ Processing throughput: 56,745.85 reviews/second
 ### Step 1: Transfer files from Windows machine
 **Run in Windows PowerShell:**
 ```powershell
-scp -i .\vm-master_key.pem .\mpi_wordcount.py azureuser@85.211.176.10:/tmp/
-scp -i .\vm-master_key.pem -r .\processed_datasets azureuser@85.211.176.10:/tmp/
+scp -i .\vm-master_key.pem .\mpi_wordcount.py azureuser@<VM_MASTER_PUBLIC_IP>:/tmp/
+scp -i .\vm-master_key.pem -r .\processed_datasets azureuser@<VM_MASTER_PUBLIC_IP>:/tmp/
 ```
 
 ### Step 2: Connect to Azure VM (`vm-master`)
 ```powershell
 cd <path-to-repo>\CST435-Assignment-2
-ssh -i .\vm-master_key.pem azureuser@85.211.176.10
+ssh -i .\vm-master_key.pem azureuser@<VM_MASTER_PUBLIC_IP>
 ```
 
 To verify cluster status:
@@ -186,7 +186,7 @@ done
 3. Download output CSV files to local project directory (**Windows PowerShell**):
 ```powershell
 New-Item -ItemType Directory -Force -Path .\output
-scp -i .\vm-master_key.pem azureuser@85.211.176.10:/srv/cst435/output/*.csv .\output\
+scp -i .\vm-master_key.pem azureuser@<VM_MASTER_PUBLIC_IP>:/srv/cst435/output/*.csv .\output\
 ```
 
 ---
@@ -236,12 +236,12 @@ large : TOP10 MATCH
 
 ### Step 1: Transfer the benchmarking script to Azure VM
 ```powershell
-scp -i .\vm-master_key.pem .\benchmark.sh azureuser@85.211.176.10:/srv/cst435/
+scp -i .\vm-master_key.pem .\benchmark.sh azureuser@<VM_MASTER_PUBLIC_IP>:/srv/cst435/
 ```
 
 ### Step 2: Connect to Azure VM
 ```powershell
-ssh -i .\vm-master_key.pem azureuser@85.211.176.10
+ssh -i .\vm-master_key.pem azureuser@<VM_MASTER_PUBLIC_IP>
 ```
 
 ### Step 3: Prepare the benchmarking script
@@ -266,6 +266,6 @@ exit
 ### Step 6: Download output `.txt` and `.csv` files to local project directory (Windows PowerShell)
 ```powershell
 New-Item -ItemType Directory -Force -Path .\output
-scp -i .\vm-master_key.pem azureuser@85.211.176.10:/srv/cst435/output/benchmark_* .\output\
-scp -i .\vm-master_key.pem azureuser@85.211.176.10:/srv/cst435/benchmark_performance.txt .\output\
+scp -i .\vm-master_key.pem azureuser@<VM_MASTER_PUBLIC_IP>:/srv/cst435/output/benchmark_* .\output\
+scp -i .\vm-master_key.pem azureuser@<VM_MASTER_PUBLIC_IP>:/srv/cst435/benchmark_performance.txt .\output\
 ```
