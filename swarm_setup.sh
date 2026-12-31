@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-# CST435 Assignment 2 - Multi-VM Docker Swarm Helper Script (Ubuntu Linux / Azure / GCP)
 # Usage:
 #   chmod +x swarm_setup.sh
 #   ./swarm_setup.sh install-docker

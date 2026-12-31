@@ -1,10 +1,3 @@
-#!/usr/bin/env bash
-# CST435 Assignment 2 - Automated Worker VM Provisioning Script
-# Run this on vm-master after init-manager, setup-nfs-server, and docker save.
-# Usage:
-#   chmod +x setup_workers.sh
-#   ./setup_workers.sh [WORKER1_IP WORKER2_IP WORKER3_IP]
-
 set -euo pipefail
 
 MANAGER_IP="${MANAGER_IP:-172.16.0.4}"
